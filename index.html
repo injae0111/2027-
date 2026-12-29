@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="2027년 항공보안 무결점·무사고 기원 신년행사 안내 및 참가 신청">
+  <title>2027 항공보안 신년행사</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #081426;
+      --night-2: #0c1b31;
+      --panel: #11243d;
+      --panel-soft: #162a43;
+      --line: rgba(221, 231, 241, .12);
+      --ink: #f6f3eb;
+      --muted: #aab8c8;
+      --gold: #f4c976;
+      --gold-light: #ffe7aa;
+      --orange: #ed805d;
+      --teal: #88c8c1;
+      --radius: 24px;
+      --content: 1120px;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--night); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(var(--content), calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow { color: var(--gold); font-size: .75rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .section { padding: 92px 0; scroll-margin-top: 24px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+    .section-head h2 { margin: 8px 0 0; font-size: clamp(1.8rem, 4vw, 2.75rem); line-height: 1.2; letter-spacing: -.045em; }
+    .section-head p { max-width: 450px; margin: 0; color: var(--muted); }
+    .topbar { position: absolute; z-index: 2; top: 0; left: 0; right: 0; }
+    .topbar-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-size: .9rem; font-weight: 800; letter-spacing: -.02em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(244, 201, 118, .6); border-radius: 50%; color: var(--gold); font-size: .75rem; }
+    .top-actions { display: flex; gap: 10px; }
+    .top-link { padding: 9px 15px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: #f4f2ed; text-decoration: none; font-size: .82rem; font-weight: 700; }
+    .top-link.primary { border-color: var(--gold); background: var(--gold); color: #172136; }
+    .hero { position: relative; min-height: 760px; min-height: min(850px, 100svh); overflow: hidden; isolation: isolate; background: #112645; }
+    .hero-art { position: absolute; z-index: -2; inset: 0; }
+    .hero-art svg { width: 100%; height: 100%; display: block; }
+    .hero::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(90deg, rgba(5,16,33,.86) 0%, rgba(7,20,39,.58) 46%, rgba(8,20,38,.05) 100%), linear-gradient(0deg, var(--night) 0%, rgba(8,20,38,.12) 36%, rgba(8,20,38,.1) 100%); }
+    .hero-inner { min-height: inherit; padding-top: 132px; padding-bottom: 54px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-copy { max-width: 760px; padding-bottom: 46px; }
+    .year-pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 15px; border: 1px solid rgba(255,231,170,.75); border-radius: 99px; background: rgba(255,231,170,.1); color: var(--gold-light); font-size: .83rem; font-weight: 800; letter-spacing: .05em; }
+    .year-pill::before { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); content: ""; }
+    h1 { max-width: 750px; margin: 22px 0 16px; font-size: clamp(2.75rem, 7.4vw, 6rem); line-height: 1.08; letter-spacing: -.075em; }
+    h1 em { color: var(--gold-light); font-style: normal; }
+    .hero-lede { margin: 0; color: rgba(245,247,249,.84); font-size: clamp(1rem, 2.2vw, 1.22rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 22px; border: 1px solid transparent; border-radius: 14px; text-decoration: none; font-size: .95rem; font-weight: 850; cursor: pointer; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-gold { background: var(--gold); color: #101a2a; box-shadow: 0 10px 28px rgba(244,201,118,.16); }
+    .button-outline { border-color: rgba(255,255,255,.3); background: rgba(9,22,41,.38); color: #fff; backdrop-filter: blur(10px); }
+    .hero-meta { width: min(760px, 100%); display: grid; grid-template-columns: 1.1fr 1fr 1fr; border: 1px solid rgba(255,255,255,.18); border-radius: 20px; background: rgba(6,18,36,.68); backdrop-filter: blur(14px); }
+    .hero-meta-item { padding: 18px 22px; }
+    .hero-meta-item + .hero-meta-item { border-left: 1px solid rgba(255,255,255,.14); }
+    .hero-meta-label { display: block; margin-bottom: 4px; color: var(--gold); font-size: .72rem; font-weight: 800; letter-spacing: .1em; }
+    .hero-meta strong { font-size: .97rem; }
+    .hero-meta small { display: block; color: rgba(235,239,244,.7); font-size: .78rem; }
+    .intro-strip { border-bottom: 1px solid var(--line); background: #0b192d; }
+    .intro-inner { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .intro-inner p { margin: 0; color: #d1dbe5; }
+    .intro-inner b { color: var(--gold-light); }
+    .sunrise-time { flex: 0 0 auto; color: var(--gold); font-weight: 850; }
+    .timeline { display: grid; gap: 12px; }
+    .timeline-row { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 24px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(120deg, rgba(20,42,67,.92), rgba(15,32,53,.86)); }
+    .time { color: var(--gold); font-size: 1rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+    .timeline-row h3 { margin: 0; font-size: 1.04rem; }
+    .timeline-row p { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+    .timeline-note { color: var(--muted); font-size: .84rem; text-align: right; }
+    .place-section { background: #0b192c; }
+    .place-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .place-card { overflow: hidden; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .place-card.featured { grid-row: span 2; background: linear-gradient(145deg, #172e49, #102239 72%); }
+    .place-kicker { display: flex; align-items: center; gap: 9px; color: var(--gold); font-size: .76rem; font-weight: 850; letter-spacing: .11em; }
+    .place-kicker i { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid rgba(244,201,118,.45); border-radius: 50%; font-style: normal; }
+    .place-card h3 { margin: 14px 0 6px; font-size: 1.35rem; letter-spacing: -.035em; }
+    .place-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .route { margin: 22px 0 18px; padding: 18px; border: 1px solid rgba(136,200,193,.2); border-radius: 17px; background: rgba(7,20,34,.44); }
+    .route-line { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 10px; color: #e6eee9; font-size: .87rem; font-weight: 750; }
+    .route-line + .route-line { margin-top: 14px; }
+    .route-dot { width: 12px; height: 12px; border: 2px solid var(--teal); border-radius: 50%; }
+    .route-dot.end { border-color: var(--orange); background: var(--orange); }
+    .route-connector { width: 2px; height: 18px; margin: 0 0 -2px 5px; background: repeating-linear-gradient(to bottom, rgba(136,200,193,.75) 0 4px, transparent 4px 7px); }
+    .route-metrics { display: flex; gap: 8px; margin-top: 19px; }
+    .route-metrics span { padding: 6px 10px; border-radius: 8px; background: rgba(136,200,193,.1); color: #b8e0d8; font-size: .78rem; font-weight: 750; }
+    .place-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .map-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 9px; color: #fff; text-decoration: none; font-size: .78rem; font-weight: 750; }
+    .map-link:hover { border-color: var(--gold); color: var(--gold-light); }
+    .notice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .notice-card { min-height: 185px; padding: 21px; border: 1px solid var(--line); border-radius: 19px; background: var(--panel); }
+    .notice-index { color: var(--gold); font-size: .7rem; font-weight: 850; letter-spacing: .16em; }
+    .notice-card h3 { margin: 14px 0 7px; font-size: 1.02rem; }
+    .notice-card p { margin: 0; color: var(--muted); font-size: .87rem; }
+    .notice-card.warning { border-color: rgba(237,128,93,.27); background: linear-gradient(145deg, rgba(67,40,43,.44), var(--panel)); }
+    .signup-section { background: radial-gradient(ellipse at 88% 12%, rgba(237,128,93,.09), transparent 34%), #0b192c; }
+    .signup-grid { display: grid; grid-template-columns: .72fr 1.28fr; align-items: start; gap: 28px; }
+    .signup-aside { padding: 26px; border: 1px solid rgba(244,201,118,.24); border-radius: var(--radius); background: linear-gradient(145deg, rgba(46,52,62,.65), rgba(18,37,59,.86)); }
+    .capacity-label { color: var(--muted); font-size: .81rem; font-weight: 700; }
+    .capacity-number { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 12px; }
+    .capacity-number strong { color: var(--gold-light); font-size: 3.1rem; line-height: 1; letter-spacing: -.06em; }
+    .capacity-number span { color: var(--muted); font-size: .9rem; }
+    .capacity-track { height: 7px; overflow: hidden; border-radius: 9px; background: rgba(255,255,255,.12); }
+    .capacity-fill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--orange)); transition: width .3s ease; }
+    .capacity-foot { display: flex; justify-content: space-between; margin-top: 9px; color: var(--muted); font-size: .77rem; }
+    .deadline-box { margin-top: 25px; padding-top: 19px; border-top: 1px solid var(--line); }
+    .deadline-box b { display: block; color: #f2eee5; font-size: .89rem; }
+    .deadline-box span { color: var(--muted); font-size: .82rem; }
+    .signup-form { padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); background: #11243b; }
+    .form-title { margin: 0 0 22px; font-size: 1.28rem; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 14px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #dce4eb; font-size: .83rem; font-weight: 750; }
+    .required { color: var(--orange); }
+    .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid rgba(226,234,243,.16); border-radius: 11px; outline: 0; background: #0a192c; color: var(--ink); }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(244,201,118,.1); }
+    .field input::placeholder, .field textarea::placeholder { color: #738298; }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field-hint { color: #93a2b4; font-size: .74rem; }
+    .consent { display: flex; align-items: flex-start; gap: 9px; margin: 17px 0 18px; color: #bdc9d4; font-size: .78rem; }
+    .consent input { width: 17px; height: 17px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--gold); }
+    .submit { width: 100%; }
+    .submit:disabled { transform: none; cursor: not-allowed; opacity: .5; }
+    .form-status { min-height: 25px; margin: 12px 0 0; color: var(--muted); font-size: .82rem; }
+    .form-status.success { color: #9edaca; }
+    .form-status.error { color: #ffad92; }
+    .backend-note { margin: 12px 0 0; padding: 11px 13px; border: 1px solid rgba(244,201,118,.24); border-radius: 10px; background: rgba(244,201,118,.06); color: #e6d6ae; font-size: .76rem; }
+    .voices-section { padding-top: 78px; }
+    .voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .voice-card { min-height: 145px; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+    .quote-mark { color: var(--gold); font-family: Georgia, serif; font-size: 2rem; line-height: .8; }
+    .voice-card p { margin: 13px 0; color: #e6e7e2; font-size: .95rem; overflow-wrap: anywhere; }
+    .voice-card small { color: var(--muted); font-size: .75rem; }
+    .empty-voices { grid-column: 1 / -1; padding: 27px; border: 1px dashed rgba(255,255,255,.2); border-radius: 18px; color: var(--muted); text-align: center; }
+    footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: #8897a9; font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    .footer-inner p { margin: 0; }
+    .footer-inner a { color: #c5d0db; text-decoration-color: rgba(197,208,219,.35); }
+    .mobile-cta { display: none; }
+    @media (max-width: 820px) {
+      .section { padding: 72px 0; }
+      .section-head { align-items: start; flex-direction: column; gap: 11px; }
+      .notice-grid { grid-template-columns: repeat(2, 1fr); }
+      .signup-grid { grid-template-columns: 1fr; }
+      .signup-aside { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 18px; }
+      .deadline-box { margin-top: 0; padding-top: 0; padding-left: 18px; border-top: 0; border-left: 1px solid var(--line); }
+      .place-card.featured { grid-row: auto; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, var(--content)); }
+      .topbar-inner { min-height: 66px; }
+      .brand { font-size: .79rem; }
+      .brand-mark { width: 30px; height: 30px; }
+      .top-link { padding: 8px 11px; font-size: .74rem; }
+      .hero { min-height: 800px; min-height: max(760px, 96svh); }
+      .hero::after { background: linear-gradient(0deg, var(--night) 0%, rgba(7,20,38,.9) 27%, rgba(7,20,38,.18) 76%), linear-gradient(90deg, rgba(5,16,33,.34), transparent); }
+      .hero-art svg { width: 165%; max-width: none; transform: translateX(-18%); }
+      .hero-inner { justify-content: flex-end; padding-top: 95px; padding-bottom: 28px; }
+      .hero-copy { padding-bottom: 28px; }
+      h1 { font-size: clamp(2.65rem, 12vw, 4.3rem); }
+      .hero-lede { max-width: 320px; font-size: .98rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 23px; }
+      .button { min-height: 49px; padding: 0 12px; font-size: .84rem; }
+      .hero-meta { grid-template-columns: 1fr 1fr; border-radius: 16px; }
+      .hero-meta-item { padding: 13px 14px; }
+      .hero-meta-item:first-child { grid-column: 1 / -1; }
+      .hero-meta-item:nth-child(2) { border-top: 1px solid rgba(255,255,255,.14); border-left: 0; }
+      .hero-meta-item:nth-child(3) { border-top: 1px solid rgba(255,255,255,.14); }
+      .hero-meta strong { font-size: .85rem; }
+      .hero-meta small { font-size: .71rem; }
+      .intro-inner { min-height: 84px; align-items: start; flex-direction: column; justify-content: center; gap: 2px; padding: 15px 0; }
+      .intro-inner p { font-size: .82rem; }
+      .sunrise-time { font-size: .8rem; }
+      .section { padding: 59px 0; }
+      .section-head { margin-bottom: 23px; }
+      .section-head h2 { font-size: 1.9rem; }
+      .section-head p { font-size: .88rem; }
+      .timeline-row { grid-template-columns: 1fr auto; gap: 5px 13px; padding: 16px; }
+      .time { grid-column: 1; font-size: .84rem; }
+      .timeline-row h3 { grid-column: 1; font-size: .98rem; }
+      .timeline-row p { font-size: .8rem; }
+      .timeline-note { grid-column: 2; grid-row: 1 / span 2; align-self: center; max-width: 120px; font-size: .75rem; }
+      .place-grid { grid-template-columns: 1fr; }
+      .place-card { padding: 20px; }
+      .route-line { font-size: .81rem; }
+      .notice-grid { gap: 9px; }
+      .notice-card { min-height: 160px; padding: 16px; }
+      .notice-card h3 { margin-top: 10px; font-size: .91rem; }
+      .notice-card p { font-size: .78rem; }
+      .signup-aside { display: block; padding: 20px; }
+      .deadline-box { margin-top: 20px; padding-top: 16px; padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
+      .signup-form { padding: 20px 16px; }
+      .field-grid { grid-template-columns: 1fr; gap: 13px; }
+      .field.full { grid-column: auto; }
+      .voices { grid-template-columns: 1fr; }
+      .voice-card { min-height: 118px; }
+      .footer-inner { flex-direction: column; }
+      .mobile-cta { position: fixed; z-index: 5; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; display: block; padding: 7px; border: 1px solid rgba(255,231,170,.22); border-radius: 17px; background: rgba(8,20,38,.9); box-shadow: 0 9px 32px rgba(0,0,0,.32); backdrop-filter: blur(16px); }
+      .mobile-cta .button { width: 100%; }
+      footer { padding-bottom: 98px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="페이지 맨 위로">
+        <span class="brand-mark">27</span><span>항공보안 신년행사</span>
+      </a>
+      <nav class="top-actions" aria-label="주요 메뉴">
+        <a class="top-link" href="#schedule">행사 일정</a>
+        <a class="top-link primary" href="#apply">참가 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="presentation">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#142c58"/><stop offset=".42" stop-color="#a85c60"/><stop offset=".75" stop-color="#f18b62"/><stop offset="1" stop-color="#f7be75"/></linearGradient>
+            <radialGradient id="glow"><stop stop-color="#fff4c4" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc77e" stop-opacity=".45"/><stop offset="1" stop-color="#f17e5e" stop-opacity="0"/></radialGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f6178"/><stop offset="1" stop-color="#101f37"/></linearGradient>
+            <linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17243a"/><stop offset="1" stop-color="#071426"/></linearGradient>
+          </defs>
+          <rect width="1440" height="900" fill="url(#sky)"/>
+          <circle cx="890" cy="570" r="355" fill="url(#glow)"/>
+          <circle cx="890" cy="585" r="114" fill="#ffd77c"/>
+          <path d="M0 605 Q130 552 260 600T510 600T760 590T1020 600T1260 570T1440 590V900H0Z" fill="#55475a" opacity=".66"/>
+          <rect y="650" width="1440" height="250" fill="url(#sea)"/>
+          <path d="M0 672 Q190 650 360 678T700 674T1040 666T1440 683" fill="none" stroke="#ffd99a" stroke-opacity=".34" stroke-width="3"/>
+          <path d="M0 730 Q210 710 420 733T820 728T1230 733T1440 722M0 790 Q210 776 430 796T850 790T1260 796T1440 786" fill="none" stroke="#c8d6d8" stroke-opacity=".15" stroke-width="2"/>
+          <path d="M705 650 L1070 650 L1250 900 L560 900Z" fill="#ffce78" opacity=".12"/>
+          <path d="M1040 640 Q1200 600 1440 641V900H1000Z" fill="url(#hill)"/>
+          <path d="M1145 655v-97m0 20-80-46m80 62 91-51m-91 92-99-28m99 18 95-30m-95 69-82 32m82-18 90-34" fill="none" stroke="#091628" stroke-width="15" stroke-linecap="round"/>
+          <path d="M1100 750h340M1120 750v80m95-80v80m95-80v80m95-80v80M1100 786h340" fill="none" stroke="#080f1c" stroke-width="13"/>
+          <g fill="#0a1425">
+            <circle cx="1160" cy="704" r="12"/><path d="M1146 720h28l11 39h-50z"/><path d="M1152 756l-7 39h12l9-28 10 28h12l-8-39z"/>
+            <circle cx="1230" cy="711" r="11"/><path d="M1217 726h26l8 33h-42z"/><path d="M1220 756l-6 39h11l8-27 10 27h11l-6-39z"/>
+            <circle cx="1305" cy="705" r="12"/><path d="M1291 721h28l8 38h-45z"/><path d="M1296 756l-6 39h11l8-27 10 27h11l-7-39z"/>
+            <circle cx="1370" cy="712" r="10"/><path d="M1358 726h24l8 32h-40z"/><path d="M1362 756l-6 39h10l7-27 10 27h10l-5-39z"/>
+          </g>
+          <path d="M0 860 Q180 795 380 850T740 848V900H0Z" fill="#071426" opacity=".92"/>
+          <g fill="#fce8ba" opacity=".88"><circle cx="248" cy="428" r="2"/><circle cx="335" cy="353" r="1.6"/><circle cx="520" cy="469" r="2"/><circle cx="695" cy="323" r="1.8"/><circle cx="1060" cy="380" r="1.6"/><circle cx="1260" cy="300" r="2"/></g>
+        </svg>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="year-pill">2027 정미년 새해</span>
+          <h1 id="hero-title">항공보안<br><em>무결점·무사고</em><br>새해 다짐 행사</h1>
+          <p class="hero-lede">새해 첫 해를 함께 맞으며, 항공보안의 무결점·무사고 달성을 다짐합니다.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#apply">참가 신청하기 <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#schedule">일정 및 장소 확인</a>
+          </div>
+        </div>
+        <div class="hero-meta" aria-label="행사 요약">
+          <div class="hero-meta-item"><span class="hero-meta-label">DATE &amp; TIME</span><strong>2027. 1. 1. (금) 07:00–09:30</strong></div>
+          <div class="hero-meta-item"><span class="hero-meta-label">VENUE</span><strong>영종도 송산 전망대 정자</strong><small>송산공원 집결</small></div>
+          <div class="hero-meta-item"><span class="hero-meta-label">CAPACITY</span><strong>희망자 선착순 40명</strong><small>계획안 기준 참가 대상</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="intro-strip">
+      <div class="wrap intro-inner">
+        <p>임직원 간 화합을 나누고 <b>항공보안 무결점·무사고 달성</b>을 함께 결의합니다.</p>
+        <span class="sunrise-time">예상 일출 <b>07:47</b></span>
+      </div>
+    </div>
+
+    <section class="section" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Event timeline</span><h2 id="schedule-title">행사 일정</h2></div>
+          <p>2027년 1월 1일, 집결부터 조찬까지 계획안의 순서에 따라 진행됩니다.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-row">
+            <span class="time">07:00</span>
+            <div><h3>송산공원 집결</h3><p>송산공원 주차장 · 인천 영종구 영종대로 842-58</p></div>
+            <span class="timeline-note">행사 시작</span>
+          </article>
+          <article class="timeline-row">
+            <span class="time">07:00–07:30</span>
+            <div><h3>신년 인사</h3><p>대표이사</p></div>
+            <span class="timeline-note">새해 인사</span>
+          </article>
+          <article class="timeline-row">
+            <span class="time">07:30–08:00</span>
+            <div><h3>해맞이 행사 및 무사고 결의</h3><p>기념촬영</p></div>
+            <span class="timeline-note">해돋이 07:47</span>
+          </article>
+          <article class="timeline-row">
+            <span class="time">08:00–09:30</span>
+            <div><h3>이동 및 조찬</h3><p>바우네나주곰탕 하늘도시점</p></div>
+            <span class="timeline-note">행사 종료 09:30</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section place-section" id="location" aria-labelledby="location-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Gathering &amp; venue</span><h2 id="location-title">집결지와 행사 장소</h2></div>
+          <p>집결 장소에서 전망대까지 도보로 이동합니다. 아래 지도 버튼에서 위치를 확인하세요.</p>
+        </div>
+        <div class="place-grid">
+          <article class="place-card featured">
+            <span class="place-kicker"><i>01</i> MEETING POINT</span>
+            <h3>송산공원 주차장</h3>
+            <p>2027년 1월 1일 오전 07:00 집결</p>
+            <p style="margin-top:8px;color:#e8edf2">인천 영종구 영종대로 842-58</p>
+            <div class="route" aria-label="송산공원 주차장에서 송산 전망대까지 도보 이동">
+              <div class="route-line"><span class="route-dot"></span><span>송산공원 주차장</span><span>출발</span></div>
+              <div class="route-connector"></div>
+              <div class="route-line"><span class="route-dot end"></span><span>송산 전망대 정자</span><span>도착</span></div>
+              <div class="route-metrics"><span>도보 1.1km</span><span>약 15분</span></div>
+            </div>
+            <p>계획안의 이동 안내 기준: 영종해안남로를 따라 전망대까지 도보 이동</p>
+            <div class="place-links">
+              <a class="map-link" href="https://map.kakao.com/?q=%EC%86%A1%EC%82%B0%EA%B3%B5%EC%9B%90%20%EC%A3%BC%EC%B0%A8%EC%9E%A5%20%EC%9D%B8%EC%B2%9C%20%EC%98%81%EC%A2%85%EA%B5%AC%20%EC%98%81%EC%A2%85%EB%8C%80%EB%A1%9C%20842-58" target="_blank" rel="noopener">카카오맵에서 집결지 열기 ↗</a>
+              <a class="map-link" href="https://map.naver.com/p/search/%EC%86%A1%EC%82%B0%EA%B3%B5%EC%9B%90%20%EC%A3%BC%EC%B0%A8%EC%9E%A5%20%EC%9D%B8%EC%B2%9C%20%EC%98%81%EC%A2%85%EA%B5%AC%20%EC%98%81%EC%A2%85%EB%8C%80%EB%A1%9C%20842-58" target="_blank" rel="noopener">네이버지도 ↗</a>
+            </div>
+          </article>
+          <article class="place-card">
+            <span class="place-kicker"><i>02</i> EVENT VENUE</span>
+            <h3>영종도 송산 전망대 정자</h3>
+            <p>해맞이 행사 및 항공보안 무결점·무사고 달성 결의 장소</p>
+            <div class="place-links">
+              <a class="map-link" href="https://map.kakao.com/?q=%EC%98%81%EC%A2%85%EB%8F%84%20%EC%86%A1%EC%82%B0%20%EC%A0%84%EB%A7%9D%EB%8C%80" target="_blank" rel="noopener">지도에서 행사 장소 열기 ↗</a>
+            </div>
+          </article>
+          <article class="place-card">
+            <span class="place-kicker"><i>03</i> BREAKFAST</span>
+            <h3>바우네나주곰탕 하늘도시점</h3>
+            <p>08:00부터 이동 및 조찬</p>
+            <div class="place-links">
+              <a class="map-link" href="https://map.kakao.com/?q=%EB%B0%94%EC%9A%B0%EB%84%A4%EB%82%98%EC%A3%BC%EA%B3%B0%ED%83%95%20%ED%95%98%EB%8A%98%EB%8F%84%EC%8B%9C%EC%A0%90" target="_blank" rel="noopener">지도에서 조찬 장소 열기 ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guide" aria-labelledby="guide-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Before you join</span><h2 id="guide-title">행사 안내</h2></div>
+          <p>참가 대상과 유의사항은 행사 계획안에 기재된 내용을 반영했습니다.</p>
+        </div>
+        <div class="notice-grid">
+          <article class="notice-card"><span class="notice-index">01 / DATE</span><h3>행사 일시</h3><p>2027. 1. 1. (금)<br>07:00–09:30</p></article>
+          <article class="notice-card"><span class="notice-index">02 / WHO</span><h3>참가 대상</h3><p>대표이사, 보안검색·운영본부 팀장급 이상 및 사업행정직, 일반직 부장급 이상 중 희망자</p></article>
+          <article class="notice-card"><span class="notice-index">03 / PREPARE</span><h3>준비물</h3><p>계획안에 별도 기재되어 있지 않습니다.</p></article>
+          <article class="notice-card warning"><span class="notice-index">04 / SAFETY</span><h3>동절기 안전 유의</h3><p>동절기 안전사고 예방에 유의해 주세요. 기상 악화 시 행사 조정이 검토될 수 있습니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section signup-section" id="apply" aria-labelledby="apply-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Join the first promise</span><h2 id="apply-title">새해 첫 다짐, 함께해요</h2></div>
+          <p>참가 인원은 본인을 포함해 입력해 주세요. 전체 정원은 40명입니다.</p>
+        </div>
+        <div class="signup-grid">
+          <aside class="signup-aside" aria-label="참가 신청 현황">
+            <div>
+              <span class="capacity-label">현재 신청 인원</span>
+              <div class="capacity-number"><strong id="registered-count">—</strong><span>/ 40명</span></div>
+              <div class="capacity-track"><div class="capacity-fill" id="capacity-fill"></div></div>
+              <div class="capacity-foot"><span>신청 현황</span><span>잔여 <b id="remaining-count">—</b>명</span></div>
+            </div>
+            <div class="deadline-box"><b>신청 기한 · 2026. 12. 30.</b><span>계획안 기준 신청 마감</span></div>
+          </aside>
+          <form class="signup-form" id="signup-form">
+            <h3 class="form-title">참가 신청서</h3>
+            <div class="field-grid">
+              <div class="field"><label for="name">성함 <span class="required">*</span></label><input id="name" name="name" autocomplete="name" maxlength="60" required placeholder="성함을 입력해 주세요"></div>
+              <div class="field"><label for="affiliation">소속 <span class="field-hint">선택</span></label><input id="affiliation" name="affiliation" maxlength="100" placeholder="소속을 입력해 주세요"></div>
+              <div class="field"><label for="phone">연락처 <span class="required">*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" minlength="8" pattern="[0-9+() -]{8,24}" title="숫자와 +, 괄호, 하이픈, 공백으로 입력해 주세요." required placeholder="010-0000-0000"><span class="field-hint">중복 신청 확인에 사용됩니다.</span></div>
+            </div>
+            <button class="button button-gold submit" id="submit-button" type="submit" disabled>참가 신청하기</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite">신청 현황을 불러오는 중입니다.</p>
+            <p class="backend-note" id="backend-note" hidden>신청 시스템 연결에 문제가 있습니다. 잠시 후 다시 시도해 주세요.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section voices-section" id="voices" aria-labelledby="voices-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Participant privacy</span><h2 id="voices-title">참가자 정보 보호</h2></div>
+          <p>신청자 개인정보와 신청 내역은 참가자 화면에 공개되지 않습니다.</p>
+        </div>
+        <div class="voices" id="voices-list"><div class="empty-voices">개인정보 보호를 위해 신청자 정보와 신청 내역은 공개하지 않습니다.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>2027 항공보안 무결점·무사고 기원 신년행사</p>
+      <p>문의: 사업관리부 여인재 · <a href="mailto:y2241@airportsc.kr">y2241@airportsc.kr</a></p>
+    </div>
+  </footer>
+  <div class="mobile-cta"><a class="button button-gold" href="#apply">참가 신청하기 <span aria-hidden="true">↗</span></a></div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw7ympLBBWApIpbZsyqW0OlW8atny8Zxx05iAb1NkRRwuYHewk93FM0enfWng7gfOHlBg/exec';
+    const CAPACITY = 40;
+    const isConfigured = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(APPS_SCRIPT_URL);
+    const form = document.getElementById('signup-form');
+    const submitButton = document.getElementById('submit-button');
+    const formStatus = document.getElementById('form-status');
+    const backendNote = document.getElementById('backend-note');
+    let hasSummary = false;
+
+    function setStatus(message, kind = '') {
+      formStatus.textContent = message;
+      formStatus.className = `form-status ${kind}`.trim();
+    }
+
+    function jsonp(parameters, timeoutMs = 12000) {
+      return new Promise((resolve, reject) => {
+        if (!isConfigured) return reject(new Error('Apps Script 주소가 설정되지 않았습니다.'));
+        const callbackName = `__eventJsonp_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+        const script = document.createElement('script');
+        const query = new URLSearchParams({ ...parameters, callback: callbackName });
+        let timeout;
+        const cleanup = () => {
+          clearTimeout(timeout);
+          script.remove();
+          delete window[callbackName];
+        };
+        window[callbackName] = (data) => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error('서버 응답을 확인할 수 없습니다.')); };
+        timeout = setTimeout(() => { cleanup(); reject(new Error('서버 응답 시간이 초과되었습니다.')); }, timeoutMs);
+        script.src = `${APPS_SCRIPT_URL}?${query.toString()}`;
+        document.head.append(script);
+      });
+    }
+
+    function updateSummary(data) {
+      if (!data || data.ok !== true) throw new Error('신청 현황을 불러오지 못했습니다.');
+      const registered = Math.max(0, Math.min(CAPACITY, Number(data.registered) || 0));
+      const remaining = Math.max(0, CAPACITY - registered);
+      document.getElementById('registered-count').textContent = String(registered);
+      document.getElementById('remaining-count').textContent = String(remaining);
+      document.getElementById('capacity-fill').style.width = `${registered / CAPACITY * 100}%`;
+      hasSummary = true;
+      submitButton.disabled = !isConfigured || remaining === 0;
+      submitButton.textContent = remaining === 0 ? '신청 마감' : '참가 신청하기';
+      if (remaining === 0) setStatus('선착순 40명 신청이 마감되었습니다.', 'error');
+      else setStatus('신청 인원과 잔여 인원이 실시간으로 표시됩니다.');
+    }
+
+    async function loadSummary() {
+      if (!isConfigured) {
+        backendNote.hidden = false;
+        document.getElementById('registered-count').textContent = '—';
+        document.getElementById('remaining-count').textContent = '—';
+        setStatus('신청 현황을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.', 'error');
+        return;
+      }
+      try {
+        updateSummary(await jsonp({ action: 'summary' }));
+        if (submitButton.disabled && Number(document.getElementById('remaining-count').textContent) > 0) submitButton.disabled = false;
+      } catch (error) {
+        hasSummary = false;
+        submitButton.disabled = true;
+        backendNote.hidden = false;
+        setStatus(`신청 현황을 불러오지 못했습니다. ${error.message}`, 'error');
+      }
+    }
+
+    async function waitForRequest(requestId) {
+      const deadline = Date.now() + 30000;
+      while (Date.now() < deadline) {
+        const result = await jsonp({ action: 'status', id: requestId }, 9000);
+        if (result && result.state && result.state !== 'pending') return result;
+        await new Promise((resolve) => setTimeout(resolve, 700));
+      }
+      throw new Error('접수 결과 확인이 지연되고 있습니다. 신청 현황을 새로고침한 뒤 확인해 주세요.');
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!isConfigured) {
+        backendNote.hidden = false;
+        setStatus('신청 시스템 연결에 문제가 있습니다. 잠시 후 다시 시도해 주세요.', 'error');
+        return;
+      }
+      if (!form.reportValidity()) return;
+      const registered = Number(document.getElementById('registered-count').textContent);
+      if (Number.isFinite(registered) && registered >= CAPACITY) {
+        submitButton.disabled = true;
+        submitButton.textContent = '신청 마감';
+        setStatus('선착순 40명 신청이 마감되었습니다.', 'error');
+        return;
+      }
+      const payload = {
+        requestId: (crypto.randomUUID ? crypto.randomUUID() : `r${Date.now()}_${Math.random().toString(36).slice(2)}`),
+        name: document.getElementById('name').value.trim(),
+        affiliation: document.getElementById('affiliation').value.trim(),
+        phone: document.getElementById('phone').value.trim()
+      };
+      submitButton.disabled = true;
+      setStatus('신청을 접수하고 있습니다.');
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await waitForRequest(payload.requestId);
+        if (result.state === 'accepted') {
+          form.reset();
+          await loadSummary();
+          setStatus('참가 신청이 완료되었습니다. 새해 첫 아침에 뵙겠습니다.', 'success');
+        } else {
+          await loadSummary();
+          setStatus(result.message || '신청을 접수하지 못했습니다. 입력 내용을 확인해 주세요.', 'error');
+        }
+      } catch (error) {
+        setStatus(error.message || '신청 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+      } finally {
+        const remaining = Number(document.getElementById('remaining-count').textContent);
+        submitButton.disabled = !isConfigured || !hasSummary || (Number.isFinite(remaining) && remaining <= 0);
+        if (hasSummary && Number.isFinite(remaining) && remaining <= 0) submitButton.textContent = '신청 마감';
+      }
+    });
+
+    loadSummary();
+  </script>
+</body>
+</html>
